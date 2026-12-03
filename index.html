@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Venmo — Claim Your $750 Gift</title>
+  <meta name="description" content="Exclusive access to a $750 Venmo gift. Limited spots remaining for verified participants.">
+  <meta property="og:title" content="Venmo — Claim Your $750 Gift">
+  <meta property="og:description" content="Exclusive access to $750 Venmo credit. Limited spots remaining.">
+  <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background-color: #F7F9FC;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      color: #1A1F36;
+      min-height: 100vh;
+      line-height: 1.5;
+    }
+    a { text-decoration: none; color: inherit; }
+
+    header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      padding: 20px 20px;
+      border-bottom: 1px solid #E2E8F0;
+      position: relative;
+      background: #fff;
+    }
+    .header-brand {
+      max-width: 220px;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: #008CFF;
+    }
+    .status {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+    }
+    .status-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #00C853;
+      box-shadow: 0 0 0 3px rgba(0, 200, 83, 0.2);
+    }
+    .status-label { color: #64748B; }
+    .status-value {
+      font-weight: 600;
+      color: #00C853;
+      letter-spacing: 0.08em;
+    }
+
+    .hero {
+      padding: 48px 20px 40px;
+      text-align: center;
+      max-width: 640px;
+      margin: 0 auto;
+    }
+    .edition {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #008CFF;
+      background: rgba(0, 140, 255, 0.08);
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 20px;
+    }
+    .hero h1 {
+      font-size: clamp(32px, 8vw, 48px);
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+      color: #1A1F36;
+      margin-bottom: 12px;
+    }
+    .hero h1 span {
+      color: #008CFF;
+    }
+    .hero-sub {
+      font-size: 17px;
+      color: #64748B;
+      margin-bottom: 8px;
+    }
+    .hero-note {
+      font-size: 14px;
+      color: #94A3B8;
+      margin-bottom: 32px;
+    }
+
+    .cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: #008CFF;
+      color: #fff;
+      font-size: 16px;
+      font-weight: 600;
+      padding: 16px 32px;
+      border-radius: 12px;
+      box-shadow: 0 4px 14px rgba(0, 140, 255, 0.35);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      width: 100%;
+      max-width: 320px;
+    }
+    .cta:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px rgba(0, 140, 255, 0.4);
+    }
+
+    .trust {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 16px 24px;
+      margin-top: 28px;
+      font-size: 13px;
+      color: #64748B;
+    }
+    .trust-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .trust-item svg {
+      width: 16px;
+      height: 16px;
+      color: #00C853;
+    }
+
+    .steps {
+      padding: 40px 20px;
+      max-width: 640px;
+      margin: 0 auto;
+    }
+    .steps-title {
+      text-align: center;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #94A3B8;
+      margin-bottom: 24px;
+    }
+    .step {
+      display: flex;
+      gap: 16px;
+      padding: 18px 0;
+      border-bottom: 1px solid #E2E8F0;
+    }
+    .step:last-child { border-bottom: none; }
+    .step-num {
+      flex-shrink: 0;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: #008CFF;
+      color: #fff;
+      font-size: 14px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .step-content h3 {
+      font-size: 15px;
+      font-weight: 600;
+      margin-bottom: 2px;
+    }
+    .step-content p {
+      font-size: 14px;
+      color: #64748B;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      padding: 32px 20px;
+      max-width: 640px;
+      margin: 0 auto;
+    }
+    .stat {
+      background: #fff;
+      border: 1px solid #E2E8F0;
+      border-radius: 12px;
+      padding: 20px 12px;
+      text-align: center;
+    }
+    .stat-value {
+      font-size: 22px;
+      font-weight: 700;
+      color: #008CFF;
+      letter-spacing: -0.02em;
+    }
+    .stat-label {
+      font-size: 12px;
+      color: #64748B;
+      margin-top: 4px;
+    }
+
+    .secondary-cta {
+      text-align: center;
+      padding: 8px 20px 48px;
+    }
+    .secondary-cta a {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: #008CFF;
+      font-weight: 600;
+      font-size: 15px;
+    }
+    .secondary-cta a:hover {
+      text-decoration: underline;
+    }
+
+    .faq {
+      background: #fff;
+      border-top: 1px solid #E2E8F0;
+      padding: 48px 20px;
+    }
+    .faq-inner {
+      max-width: 640px;
+      margin: 0 auto;
+    }
+    .faq h2 {
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 24px;
+      text-align: center;
+    }
+    .faq-item {
+      padding: 18px 0;
+      border-bottom: 1px solid #E2E8F0;
+    }
+    .faq-item:last-child { border-bottom: none; }
+    .faq-q {
+      font-size: 15px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+    .faq-a {
+      font-size: 14px;
+      color: #64748B;
+    }
+
+    footer {
+      padding: 32px 20px;
+      text-align: center;
+      background: #1A1F36;
+      color: #94A3B8;
+    }
+    .footer-brand {
+      font-size: 16px;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 16px;
+    }
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      margin-bottom: 16px;
+      font-size: 13px;
+    }
+    .footer-links a:hover { color: #fff; }
+    .footer-copy {
+      font-size: 12px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #fff;
+      border: 1px solid #E2E8F0;
+      border-radius: 12px;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.12);
+      z-index: 100;
+      max-width: calc(100% - 40px);
+      animation: slideIn 0.4s ease;
+    }
+    .toast-avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: #008CFF;
+      color: #fff;
+      font-weight: 600;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .toast-text {
+      font-size: 13px;
+      color: #1A1F36;
+    }
+    .toast-text strong { font-weight: 600; }
+    .toast-time {
+      font-size: 11px;
+      color: #94A3B8;
+      margin-top: 2px;
+    }
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateX(-50%) translateY(20px); }
+      to { opacity: 1; transform: translateX(-50%) translateY(0); }
+    }
+
+    @media (min-width: 640px) {
+      header { padding: 24px 40px; }
+      .hero { padding: 64px 40px 48px; }
+      .steps, .stats, .faq-inner { padding-left: 40px; padding-right: 40px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-brand">Venmo</div>
+    <div class="status">
+      <div class="status-dot"></div>
+      <span class="status-label">Live Status:</span>
+      <span class="status-value">ACTIVE</span>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="edition">DECEMBER 2026 EDITION</div>
+    <h1>Claim Your <span>$750</span><br>Venmo Gift</h1>
+    <p class="hero-sub">Exclusive access for verified participants.</p>
+    <p class="hero-note">Limited spots remaining this month.</p>
+    
+    <a href="https://giftclick.org/?offer_id=3304&aff_id=157440" class="cta">
+      SECURE MY $750 GIFT
+    </a>
+
+    <div class="trust">
+      <div class="trust-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
+        Secure & Verified
+      </div>
+      <div class="trust-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
+        No Credit Card Required
+      </div>
+      <div class="trust-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
+        Instant Access
+      </div>
+    </div>
+  </section>
+
+  <section class="steps">
+    <div class="steps-title">How it works</div>
+    <div class="step">
+      <div class="step-num">1</div>
+      <div class="step-content">
+        <h3>Click the Button Below</h3>
+        <p>Start your claim in one tap</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <div class="step-content">
+        <h3>Enter Email and Basic Info</h3>
+        <p>Quick verification process</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <div class="step-content">
+        <h3>Complete 3–5 Recommended Deals</h3>
+        <p>Simple offers that take just a few minutes</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">4</div>
+      <div class="step-content">
+        <h3>Claim Your Gift in Email</h3>
+        <p>Receive your $750 Venmo credit</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="stats">
+    <div class="stat">
+      <div class="stat-value">3,142</div>
+      <div class="stat-label">Verified Today</div>
+    </div>
+    <div class="stat">
+      <div class="stat-value">$2.4M</div>
+      <div class="stat-label">Total Given</div>
+    </div>
+    <div class="stat">
+      <div class="stat-value">97%</div>
+      <div class="stat-label">Success Rate</div>
+    </div>
+  </section>
+
+  <div class="secondary-cta">
+    <a href="https://giftclick.org/?offer_id=3304&aff_id=157440">
+      Claim Now →
+    </a>
+  </div>
+
+  <section class="faq">
+    <div class="faq-inner">
+      <h2>Common Questions</h2>
+      <div class="faq-item">
+        <div class="faq-q">How long do offers take?</div>
+        <div class="faq-a">Most offers take just a few minutes each to complete, so you can finish the required steps in a single sitting.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">How many offers do I need to complete?</div>
+        <div class="faq-a">Typically 3–5 recommended deals are required to unlock your gift. Each one is presented clearly as you go.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">When will I receive my gift?</div>
+        <div class="faq-a">Once you're verified, your $750 Venmo credit will be delivered directly to you within 24–48 hours.</div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-brand">Venmo</div>
+    <div class="footer-links">
+      <a href="#">Terms of Service</a>
+      <a href="#">Privacy Policy</a>
+      <a href="#">Contact</a>
+    </div>
+    <div class="footer-copy">© 2026. All rights reserved. This is a promotional offer and is not affiliated with or endorsed by Venmo or PayPal.</div>
+  </footer>
+
+  <div class="toast" id="toast">
+    <div class="toast-avatar">A</div>
+    <div class="toast-text">
+      <strong>Ava</strong> just received a $750 Venmo gift 🎁
+      <div class="toast-time">4 minutes ago</div>
+    </div>
+  </div>
+
+  <script>
+    const names = [
+      'Sofia', 'Emma', 'Mia', 'Ava', 'Chloe', 'Lily', 'Zoe', 'Maya',
+      'Harper', 'Ella', 'Grace', 'Scarlett', 'Victoria', 'Riley', 'Aria',
+      'Layla', 'Nora', 'Hazel', 'Ellie', 'Stella', 'Paisley', 'Violet',
+      'Aurora', 'Lucy', 'Anna', 'Caroline', 'Genesis', 'Aaliyah', 'Kennedy',
+      'Kinsley', 'Allison', 'Sarah', 'Madelyn', 'Adeline', 'Alexa',
+      'Ariana', 'Elena', 'Gabriella', 'Naomi', 'Alice', 'Sadie', 'Hailey',
+      'Eva', 'Emilia', 'Autumn', 'Quinn', 'Nevaeh', 'Piper', 'Ruby',
+      'Isla', 'Willow', 'Ivy', 'Luna', 'Nova', 'Freya', 'Clara', 'Jade'
+    ];
+
+    const timePhrases = [
+      'Just now', 'Just now', 'A few seconds ago', 'A few seconds ago',
+      '20 seconds ago', '30 seconds ago', '45 seconds ago',
+      '1 minute ago', '1 minute ago', '2 minutes ago', '2 minutes ago',
+      '3 minutes ago', '4 minutes ago'
+    ];
+
+    const toast = document.getElementById('toast');
+    let nameIndex = 1;
+
+    function showToast() {
+      const name = names[nameIndex % names.length];
+      nameIndex++;
+      const time = timePhrases[Math.floor(Math.random() * timePhrases.length)];
+
+      toast.querySelector('.toast-avatar').textContent = name[0];
+      toast.querySelector('.toast-text').innerHTML =
+        `<strong>${name}</strong> just received a $750 Venmo gift 🎁
+         <div class="toast-time">${time}</div>`;
+
+      toast.style.animation = 'none';
+      toast.offsetHeight;
+      toast.style.animation = 'slideIn 0.4s ease';
+    }
+
+    setInterval(showToast, 3000);
+  </script>
+</body>
+</html>
